@@ -17,6 +17,8 @@ public sealed class CustomPooledByteStorage(int initialCapacity = 256) : IWritab
         }
     }
 
+    public int Capacity => _buffer.Length;
+
     public byte this[int index]
     {
         get
@@ -64,6 +66,21 @@ public sealed class CustomPooledByteStorage(int initialCapacity = 256) : IWritab
 
         source.CopyTo(_buffer.AsMemory(offset, source.Length));
         return ValueTask.CompletedTask;
+    }
+
+    public void SetLength(int newLength)
+    {
+        if (_disposed)
+        {
+            throw new ObjectDisposedException(nameof(CustomPooledByteStorage));
+        }
+
+        if (newLength < 0 || newLength > _buffer.Length)
+        {
+            throw new ArgumentOutOfRangeException(nameof(newLength));
+        }
+
+        _length = newLength;
     }
 
     public ValueTask AppendAsync(ReadOnlyMemory<byte> source, CancellationToken cancellationToken = default)

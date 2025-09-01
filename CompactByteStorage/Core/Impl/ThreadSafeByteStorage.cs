@@ -134,6 +134,9 @@
             }
         }
 
+        public int Capacity { get; }
+        public void SetLength(int newLength) => throw new NotImplementedException();
+
         public void Dispose()
         {
             _semaphore.Wait();

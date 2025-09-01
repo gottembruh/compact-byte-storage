@@ -10,4 +10,8 @@ public interface IWritableByteBuffer : IReadOnlyByteSequence, IDisposable
         CancellationToken cancellationToken = default);
 
     public void Clear();
+
+    public int  Capacity { get; }
+
+    public void SetLength(int newLength);
 }

@@ -89,6 +89,9 @@ namespace CompactByteStorage.Core.Impl
             Length = 0;
         }
 
+        public int Capacity { get; }
+        public void SetLength(int newLength) => throw new NotImplementedException();
+
         private void EnsureCapacity(int required)
         {
             if (required <= _buffer.Length)
